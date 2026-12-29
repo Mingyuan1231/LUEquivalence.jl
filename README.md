@@ -82,8 +82,9 @@ conventions, gate order, supported input types and invalid inputs.
 ## When does LU-to-CSS conversion need non-Clifford gates?
 
 The paper’s `[[27,1,3]]` code admits a CSS representative under LU, but none
-under local Clifford (LC) operations. Applying T† on every qubit gives one
-such representative. The solver can find a different valid map.
+under local Clifford (LC) operations. Applying a
+[transversal T† layer](https://mingyuanwang.org/publications/lu-to-css/#example)
+gives one such representative. The solver can find a different valid map.
 
 ```julia
 using QuantumClifford, LUEquivalence
