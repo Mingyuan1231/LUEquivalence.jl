@@ -72,7 +72,7 @@ function seed_code(n=27)
     Stabilizer(signs,x,z), target
 end
 
-if abspath(PROGRAM_FILE) == @__FILE__
+function run_seed_examples()
     for n in (27,30,34)
         source, target = seed_code(n)
         pair = lu_equivalence(source,target)
@@ -82,4 +82,8 @@ if abspath(PROGRAM_FILE) == @__FILE__
         println(n, " qubits, ", n-size(css.checks,1), " logical qubits, ",
                 size(css.hx,1), " X checks and ", size(css.hz,1), " Z checks")
     end
+end
+
+if abspath(PROGRAM_FILE) == @__FILE__
+    run_seed_examples()
 end
