@@ -12,7 +12,7 @@ Theorem II.1 connects these questions to local Clifford (LC) equivalence.
 All CSS codes in a given LU orbit belong to one LC class. Reaching that
 class from a non-CSS source can require non-Clifford gates. When the
 allowed gates must be Clifford, use
-[LCToCSS.jl](https://github.com/Mingyuan1231/LCToCSS.jl).
+[LCToCSS.jl](https://github.com/Mingyuan1231/LCtoCSS.jl).
 
 ## The three distance-three codes
 

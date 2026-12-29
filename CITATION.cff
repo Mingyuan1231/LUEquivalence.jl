@@ -3,6 +3,7 @@ message: "If you use LUEquivalence.jl, please cite the accompanying paper."
 title: "LUEquivalence.jl: Local-unitary equivalence and LU-to-CSS conversion for stabilizer codes"
 type: software
 version: 0.1.0
+repository-code: "https://github.com/Mingyuan1231/LUEquivalence.jl"
 license: MIT
 authors:
   - family-names: Wang

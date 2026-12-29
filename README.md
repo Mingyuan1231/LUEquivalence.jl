@@ -22,20 +22,22 @@ forms are `is_lu_equivalent(source, target)` and `is_lu_css(source)`.
 
 ## Installation
 
-Use Julia 1.12 or later. From a local checkout, run
-
-```sh
-julia --project=. -e 'using Pkg; Pkg.instantiate()'
-julia --project=. examples/basic.jl
-```
-
-To use this checkout in another Julia environment, run the following in that
-environment with the absolute path to the package.
+Use Julia 1.12 or later. Install from GitHub in the Julia environment where
+you plan to use the package.
 
 ```julia
 using Pkg
 Pkg.add("QuantumClifford")
-Pkg.develop(path="/path/to/LUEquivalence.jl")
+Pkg.add(url="https://github.com/Mingyuan1231/LUEquivalence.jl")
+```
+
+To run the examples and tests from a local checkout, use
+
+```sh
+git clone https://github.com/Mingyuan1231/LUEquivalence.jl.git
+cd LUEquivalence.jl
+julia --project=. -e 'using Pkg; Pkg.instantiate(); Pkg.test()'
+julia --project=. examples/basic.jl
 ```
 
 ## Test local-unitary equivalence
@@ -84,7 +86,8 @@ under local Clifford (LC) operations. Applying T† on every qubit gives one
 such representative. The solver can find a different valid map.
 
 ```julia
-include("examples/seed_codes.jl")
+using QuantumClifford, LUEquivalence
+include(joinpath(pkgdir(LUEquivalence), "examples", "seed_codes.jl"))
 source, target = seed_code(27)
 pair = lu_equivalence(source, target)
 css = lu_to_css(source)
@@ -93,15 +96,17 @@ pair.unitary.gates
 ```
 
 For non-Clifford witnesses, use the exact gates or `gate_matrices`.
-A general LU need not send individual Pauli generators to Paulis.
+The tableau operations `apply!` and `clifford_circuit` require Clifford
+witnesses. A general LU can map the code space onto a stabilizer code
+even when it sends individual Pauli generators outside the Pauli group.
+
 The script [examples/seed_codes.jl](examples/seed_codes.jl) includes the
 `[[30,2,3]]` and `[[34,5,3]]` codes as well. See the
 [paper examples](docs/paper-applications.md) for how these cases relate to
-[LCToCSS.jl](https://github.com/Mingyuan1231/LCToCSS.jl).
+[LCToCSS.jl](https://github.com/Mingyuan1231/LCtoCSS.jl).
 
 ## Tests and citation
 
-Run `julia --project=. -e 'using Pkg; Pkg.test()'` for the Julia suite.
 [Validation](docs/validation.md) describes the independent phase checks and
 the optional comparison against the Python implementation.
 
