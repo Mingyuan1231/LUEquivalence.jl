@@ -1,0 +1,47 @@
+name: Tests
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  julia:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v2
+      - run: julia --project=. -e 'using Pkg; Pkg.instantiate(; workspace=true); Pkg.test()'
+      - run: julia --project=. examples/basic.jl
+      - run: julia --project=. examples/seed_codes.jl
+
+  python-reference:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: Mingyuan1231/LUtoCSS
+          ref: a9a3a7b24c95fe86d71d53a9279202e37471699b
+          path: python-reference
+          persist-credentials: false
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: '1.12'
+      - uses: julia-actions/cache@v2
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: julia --project=. -e 'using Pkg; Pkg.instantiate(; workspace=true)'
+      - run: python -m pip install numpy==2.3.5
+      - run: python -B test/crosscheck.py --reference python-reference

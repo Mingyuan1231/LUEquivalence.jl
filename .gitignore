@@ -1,0 +1,6 @@
+Manifest*.toml
+*.cov
+*.mem
+*.jl.cov
+.DS_Store
+__pycache__/

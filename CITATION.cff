@@ -1,0 +1,19 @@
+cff-version: 1.2.0
+message: "If you use LUEquivalence.jl, please cite the accompanying paper."
+title: "LUEquivalence.jl: Local-unitary equivalence and LU-to-CSS conversion for stabilizer codes"
+type: software
+version: 0.1.0
+license: MIT
+authors:
+  - family-names: Wang
+    given-names: Mingyuan
+preferred-citation:
+  type: article
+  title: "Local-unitary equivalence and CSS representatives of stabilizer codes"
+  authors:
+    - family-names: Wang
+      given-names: Mingyuan
+  journal: arXiv
+  year: 2026
+  doi: "10.48550/arXiv.2612.11944"
+  url: "https://arxiv.org/abs/2612.11944"

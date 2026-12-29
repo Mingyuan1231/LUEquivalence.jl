@@ -1,0 +1,11 @@
+[deps]
+LUEquivalence = "09aedbe1-64e4-4097-adc0-dbb3a8bb2329"
+QuantumClifford = "0525e862-1e90-11e9-3e4d-1b39d7109de1"
+JSON3 = "0f8b85d8-7281-11e9-16c2-39a750bddbf1"
+LinearAlgebra = "37e2e46d-f89d-539d-b4ee-838fcccc9c8e"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
+Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
+
+[compat]
+JSON3 = "1"
+QuantumClifford = "0.11.4"

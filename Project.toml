@@ -1,0 +1,14 @@
+name = "LUEquivalence"
+uuid = "09aedbe1-64e4-4097-adc0-dbb3a8bb2329"
+version = "0.1.0"
+authors = ["Mingyuan Wang"]
+
+[workspace]
+projects = ["test"]
+
+[deps]
+QuantumClifford = "0525e862-1e90-11e9-3e4d-1b39d7109de1"
+
+[compat]
+QuantumClifford = "0.11.4"
+julia = "1.12"
